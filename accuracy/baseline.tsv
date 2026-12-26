@@ -1,0 +1,265 @@
+# Written by the accuracy runner. Update with --update-baseline.
+acid/cgb-acid-hell.gbc	fail
+acid/cgb-acid2.gbc	pass
+acid/dmg-acid2.gb	pass
+acid/which.gb (DMG)	unjudged
+acid/which.gb (GBC)	unjudged
+ashiepaws/bully.gb (DMG)	fail
+ashiepaws/bully.gb (GBC)	fail
+ashiepaws/strikethrough.gb	fail
+ax6/rtc3test-1.gb	fail
+ax6/rtc3test-2.gb	fail
+ax6/rtc3test-3.gb	fail
+blargg/cgb_sound/01-registers.gb	pass
+blargg/cgb_sound/02-len_ctr.gb	pass
+blargg/cgb_sound/03-trigger.gb	pass
+blargg/cgb_sound/04-sweep.gb	pass
+blargg/cgb_sound/05-sweep_details.gb	pass
+blargg/cgb_sound/06-overflow_on_trigger.gb	pass
+blargg/cgb_sound/07-len_sweep_period_sync.gb	pass
+blargg/cgb_sound/08-len_ctr_during_power.gb	pass
+blargg/cgb_sound/09-wave_read_while_on.gb	pass
+blargg/cgb_sound/10-wave_trigger_while_on.gb	pass
+blargg/cgb_sound/11-regs_after_power.gb	pass
+blargg/cgb_sound/12-wave.gb	pass
+blargg/cpu_instrs/01-special.gb	pass
+blargg/cpu_instrs/02-interrupts.gb	pass
+blargg/cpu_instrs/03-op_sp,hl.gb	pass
+blargg/cpu_instrs/04-op_r,imm.gb	pass
+blargg/cpu_instrs/05-op_rp.gb	pass
+blargg/cpu_instrs/06-ld_r,r.gb	pass
+blargg/cpu_instrs/07-jr,jp,call,ret,rst.gb	pass
+blargg/cpu_instrs/08-misc_instrs.gb	pass
+blargg/cpu_instrs/09-op_r,r.gb	pass
+blargg/cpu_instrs/10-bit_ops.gb	pass
+blargg/cpu_instrs/11-op_a,(hl).gb	pass
+blargg/dmg_sound/01-registers.gb	pass
+blargg/dmg_sound/02-len_ctr.gb	pass
+blargg/dmg_sound/03-trigger.gb	pass
+blargg/dmg_sound/04-sweep.gb	pass
+blargg/dmg_sound/05-sweep_details.gb	pass
+blargg/dmg_sound/06-overflow_on_trigger.gb	pass
+blargg/dmg_sound/07-len_sweep_period_sync.gb	pass
+blargg/dmg_sound/08-len_ctr_during_power.gb	pass
+blargg/dmg_sound/09-wave_read_while_on.gb	pass
+blargg/dmg_sound/10-wave_trigger_while_on.gb	pass
+blargg/dmg_sound/11-regs_after_power.gb	pass
+blargg/dmg_sound/12-wave_write_while_on.gb	pass
+blargg/halt_bug.gb	pass
+blargg/instr_timing.gb	pass
+blargg/interrupt_time.gb	fail
+blargg/mem_timing-2/01-read_timing.gb	fail
+blargg/mem_timing-2/02-write_timing.gb	fail
+blargg/mem_timing-2/03-modify_timing.gb	fail
+blargg/mem_timing/01-read_timing.gb	fail
+blargg/mem_timing/02-write_timing.gb	fail
+blargg/mem_timing/03-modify_timing.gb	fail
+blargg/oam_bug/1-lcd_sync.gb	pass
+blargg/oam_bug/2-causes.gb	fail
+blargg/oam_bug/3-non_causes.gb	pass
+blargg/oam_bug/4-scanline_timing.gb	fail
+blargg/oam_bug/5-timing_bug.gb	fail
+blargg/oam_bug/6-timing_no_bug.gb	pass
+blargg/oam_bug/8-instr_effect.gb	fail
+cpp/latch-rtc-test.gb	pass
+cpp/ramg-mbc3-test.gb	pass
+cpp/rtc-invalid-banks-test.gb	pass
+cpp/sgb-ext-test.gb	fail
+daid/ppu_scanline_bgp.gb (DMG)	fail
+daid/ppu_scanline_bgp.gb (GBC)	fail
+daid/rom_and_ram.gb	noload
+daid/speed_switch_timing_div.gbc	fail
+daid/speed_switch_timing_ly.gbc	fail
+daid/speed_switch_timing_stat.gbc	fail
+daid/stop_instr.gb (DMG)	fail
+daid/stop_instr.gb (GBC)	fail
+daid/stop_instr_gbc_mode3.gb	fail
+mealybug-tearoom-tests/ppu/m2_win_en_toggle.gb (DMG)	pass
+mealybug-tearoom-tests/ppu/m3_bgp_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_bgp_change_sprites.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_bg_en_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_bg_map_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_obj_en_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_obj_en_change_variant.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_obj_size_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_obj_size_change_scx.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_tile_sel_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_tile_sel_win_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_win_en_change_multiple.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_win_en_change_multiple_wx.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_lcdc_win_map_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_obp0_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_scx_high_5_bits.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_scx_low_3_bits.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_scy_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_window_timing.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_window_timing_wx_0.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_wx_4_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_wx_4_change_sprites.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_wx_5_change.gb (DMG)	fail
+mealybug-tearoom-tests/ppu/m3_wx_6_change.gb (DMG)	fail
+mooneye/acceptance/add_sp_e_timing.gb	fail
+mooneye/acceptance/bits/mem_oam.gb	pass
+mooneye/acceptance/bits/reg_f.gb	pass
+mooneye/acceptance/bits/unused_hwio-GS.gb	pass
+mooneye/acceptance/boot_div-dmgABCmgb.gb	fail
+mooneye/acceptance/boot_hwio-dmgABCmgb.gb	fail
+mooneye/acceptance/boot_regs-dmgABC.gb	pass
+mooneye/acceptance/call_cc_timing.gb	fail
+mooneye/acceptance/call_cc_timing2.gb	fail
+mooneye/acceptance/call_timing.gb	fail
+mooneye/acceptance/call_timing2.gb	fail
+mooneye/acceptance/di_timing-GS.gb	pass
+mooneye/acceptance/div_timing.gb	fail
+mooneye/acceptance/ei_sequence.gb	fail
+mooneye/acceptance/ei_timing.gb	pass
+mooneye/acceptance/halt_ime0_ei.gb	pass
+mooneye/acceptance/halt_ime0_nointr_timing.gb	fail
+mooneye/acceptance/halt_ime1_timing.gb	pass
+mooneye/acceptance/halt_ime1_timing2-GS.gb	fail
+mooneye/acceptance/if_ie_registers.gb	pass
+mooneye/acceptance/instr/daa.gb	pass
+mooneye/acceptance/interrupts/ie_push.gb	fail
+mooneye/acceptance/intr_timing.gb	fail
+mooneye/acceptance/jp_cc_timing.gb	fail
+mooneye/acceptance/jp_timing.gb	fail
+mooneye/acceptance/ld_hl_sp_e_timing.gb	fail
+mooneye/acceptance/oam_dma/basic.gb	pass
+mooneye/acceptance/oam_dma/reg_read.gb	fail
+mooneye/acceptance/oam_dma/sources-GS.gb	fail
+mooneye/acceptance/oam_dma_restart.gb	fail
+mooneye/acceptance/oam_dma_start.gb	fail
+mooneye/acceptance/oam_dma_timing.gb	fail
+mooneye/acceptance/pop_timing.gb	fail
+mooneye/acceptance/ppu/hblank_ly_scx_timing-GS.gb	fail
+mooneye/acceptance/ppu/intr_1_2_timing-GS.gb	fail
+mooneye/acceptance/ppu/intr_2_0_timing.gb	fail
+mooneye/acceptance/ppu/intr_2_mode0_timing.gb	fail
+mooneye/acceptance/ppu/intr_2_mode0_timing_sprites.gb	fail
+mooneye/acceptance/ppu/intr_2_mode3_timing.gb	fail
+mooneye/acceptance/ppu/intr_2_oam_ok_timing.gb	fail
+mooneye/acceptance/ppu/lcdon_timing-GS.gb	fail
+mooneye/acceptance/ppu/lcdon_write_timing-GS.gb	fail
+mooneye/acceptance/ppu/stat_irq_blocking.gb	pass
+mooneye/acceptance/ppu/stat_lyc_onoff.gb	fail
+mooneye/acceptance/ppu/vblank_stat_intr-GS.gb	fail
+mooneye/acceptance/push_timing.gb	fail
+mooneye/acceptance/rapid_di_ei.gb	fail
+mooneye/acceptance/ret_cc_timing.gb	fail
+mooneye/acceptance/ret_timing.gb	fail
+mooneye/acceptance/reti_intr_timing.gb	pass
+mooneye/acceptance/reti_timing.gb	fail
+mooneye/acceptance/rst_timing.gb	fail
+mooneye/acceptance/serial/boot_sclk_align-dmgABCmgb.gb	fail
+mooneye/acceptance/timer/div_write.gb	fail
+mooneye/acceptance/timer/rapid_toggle.gb	fail
+mooneye/acceptance/timer/tim00.gb	fail
+mooneye/acceptance/timer/tim00_div_trigger.gb	pass
+mooneye/acceptance/timer/tim01.gb	pass
+mooneye/acceptance/timer/tim01_div_trigger.gb	fail
+mooneye/acceptance/timer/tim10.gb	fail
+mooneye/acceptance/timer/tim10_div_trigger.gb	fail
+mooneye/acceptance/timer/tim11.gb	fail
+mooneye/acceptance/timer/tim11_div_trigger.gb	pass
+mooneye/acceptance/timer/tima_reload.gb	fail
+mooneye/acceptance/timer/tima_write_reloading.gb	fail
+mooneye/acceptance/timer/tma_write_reloading.gb	fail
+mooneye/emulator-only/mbc1/bits_bank1.gb	pass
+mooneye/emulator-only/mbc1/bits_bank2.gb	pass
+mooneye/emulator-only/mbc1/bits_mode.gb	pass
+mooneye/emulator-only/mbc1/bits_ramg.gb	pass
+mooneye/emulator-only/mbc1/multicart_rom_8Mb.gb	fail
+mooneye/emulator-only/mbc1/ram_256kb.gb	pass
+mooneye/emulator-only/mbc1/ram_64kb.gb	pass
+mooneye/emulator-only/mbc1/rom_16Mb.gb	pass
+mooneye/emulator-only/mbc1/rom_1Mb.gb	pass
+mooneye/emulator-only/mbc1/rom_2Mb.gb	pass
+mooneye/emulator-only/mbc1/rom_4Mb.gb	pass
+mooneye/emulator-only/mbc1/rom_512kb.gb	pass
+mooneye/emulator-only/mbc1/rom_8Mb.gb	pass
+mooneye/emulator-only/mbc2/bits_ramg.gb	pass
+mooneye/emulator-only/mbc2/bits_romb.gb	pass
+mooneye/emulator-only/mbc2/bits_unused.gb	pass
+mooneye/emulator-only/mbc2/ram.gb	pass
+mooneye/emulator-only/mbc2/rom_1Mb.gb	pass
+mooneye/emulator-only/mbc2/rom_2Mb.gb	pass
+mooneye/emulator-only/mbc2/rom_512kb.gb	pass
+mooneye/emulator-only/mbc5/rom_16Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_1Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_2Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_32Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_4Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_512kb.gb	pass
+mooneye/emulator-only/mbc5/rom_64Mb.gb	pass
+mooneye/emulator-only/mbc5/rom_8Mb.gb	pass
+mooneye/manual-only/sprite_priority.gb	pass
+mooneye/misc/boot_div-cgbABCDE.gb	fail
+mooneye/misc/boot_regs-cgb.gb	pass
+samesuite/apu/channel_1/channel_1_align.gb	fail
+samesuite/apu/channel_1/channel_1_align_cpu.gb	fail
+samesuite/apu/channel_1/channel_1_delay.gb	fail
+samesuite/apu/channel_1/channel_1_duty.gb	fail
+samesuite/apu/channel_1/channel_1_duty_delay.gb	fail
+samesuite/apu/channel_1/channel_1_freq_change.gb	fail
+samesuite/apu/channel_1/channel_1_nrx2_glitch.gb	fail
+samesuite/apu/channel_1/channel_1_nrx2_speed_change.gb	fail
+samesuite/apu/channel_1/channel_1_restart.gb	fail
+samesuite/apu/channel_1/channel_1_restart_nrx2_glitch.gb	fail
+samesuite/apu/channel_1/channel_1_stop_div.gb	fail
+samesuite/apu/channel_1/channel_1_stop_restart.gb	fail
+samesuite/apu/channel_1/channel_1_sweep.gb	fail
+samesuite/apu/channel_1/channel_1_sweep_restart.gb	fail
+samesuite/apu/channel_1/channel_1_sweep_restart_2.gb	fail
+samesuite/apu/channel_1/channel_1_volume.gb	fail
+samesuite/apu/channel_1/channel_1_volume_div.gb	fail
+samesuite/apu/channel_2/channel_2_align.gb	fail
+samesuite/apu/channel_2/channel_2_align_cpu.gb	fail
+samesuite/apu/channel_2/channel_2_delay.gb	fail
+samesuite/apu/channel_2/channel_2_duty.gb	fail
+samesuite/apu/channel_2/channel_2_duty_delay.gb	fail
+samesuite/apu/channel_2/channel_2_freq_change.gb	fail
+samesuite/apu/channel_2/channel_2_nrx2_glitch.gb	fail
+samesuite/apu/channel_2/channel_2_nrx2_speed_change.gb	fail
+samesuite/apu/channel_2/channel_2_restart.gb	fail
+samesuite/apu/channel_2/channel_2_restart_nrx2_glitch.gb	fail
+samesuite/apu/channel_2/channel_2_stop_div.gb	fail
+samesuite/apu/channel_2/channel_2_stop_restart.gb	fail
+samesuite/apu/channel_2/channel_2_volume.gb	fail
+samesuite/apu/channel_2/channel_2_volume_div.gb	fail
+samesuite/apu/channel_3/channel_3_and_glitch.gb	fail
+samesuite/apu/channel_3/channel_3_delay.gb	fail
+samesuite/apu/channel_3/channel_3_first_sample.gb	fail
+samesuite/apu/channel_3/channel_3_freq_change_delay.gb	fail
+samesuite/apu/channel_3/channel_3_restart_delay.gb	fail
+samesuite/apu/channel_3/channel_3_restart_during_delay.gb	fail
+samesuite/apu/channel_3/channel_3_restart_stop_delay.gb	fail
+samesuite/apu/channel_3/channel_3_shift_delay.gb	fail
+samesuite/apu/channel_3/channel_3_shift_skip_delay.gb	fail
+samesuite/apu/channel_3/channel_3_stop_delay.gb	pass
+samesuite/apu/channel_3/channel_3_stop_div.gb	fail
+samesuite/apu/channel_3/channel_3_wave_ram_locked_write.gb	fail
+samesuite/apu/channel_3/channel_3_wave_ram_sync.gb	fail
+samesuite/apu/channel_4/channel_4_align.gb	fail
+samesuite/apu/channel_4/channel_4_delay.gb	fail
+samesuite/apu/channel_4/channel_4_equivalent_frequencies.gb	fail
+samesuite/apu/channel_4/channel_4_freq_change.gb	fail
+samesuite/apu/channel_4/channel_4_frequency_alignment.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr15.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr_15_7.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr_7_15.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr_restart.gb	fail
+samesuite/apu/channel_4/channel_4_lfsr_restart_fast.gb	fail
+samesuite/apu/channel_4/channel_4_volume_div.gb	fail
+samesuite/apu/div_trigger_volume_10.gb	fail
+samesuite/apu/div_write_trigger.gb	fail
+samesuite/apu/div_write_trigger_10.gb	fail
+samesuite/apu/div_write_trigger_volume.gb	fail
+samesuite/apu/div_write_trigger_volume_10.gb	fail
+samesuite/dma/gbc_dma_cont.gb	fail
+samesuite/dma/gdma_addr_mask.gb	fail
+samesuite/dma/hdma_lcd_off.gb	fail
+samesuite/dma/hdma_mode0.gb	fail
+samesuite/ppu/blocking_bgpi_increase.gb	pass
+samesuite/sgb/command_mlt_req.gb	fail
+samesuite/sgb/command_mlt_req_1_incrementing.gb	fail

@@ -182,10 +182,11 @@ impl GPU {
         if self.win_on
             && self.wy_trigger
             && !self.wx_trigger
-            && self.winx >= 7
             && self.winx <= 166
-            && self.modeclock.saturating_sub(80 - 7) >= self.winx as u32
+            && self.modeclock >= 80 + self.winx.saturating_sub(7) as u32
         {
+            // WX is the window's left edge plus 7. Below 7 the edge is off screen, so the
+            // window starts with the line's first pixel and wx_pos is negative.
             self.wx_trigger = true;
             self.wx_pos = self.winx as i32 - 7;
             self.wy_pos += 1;
@@ -711,4 +712,99 @@ fn dmg_sprite_order(a: &(i32, i32, u8), b: &(i32, i32, u8)) -> Ordering {
 fn cgb_sprite_order(a: &(i32, i32, u8), b: &(i32, i32, u8)) -> Ordering {
     // CGB order: only prioritize based on OAM position.
     return b.2.cmp(&a.2);
+}
+
+#[cfg(test)]
+mod test {
+    use super::{GPU, SCREEN_H, SCREEN_W};
+
+    const BG_GREY: u8 = 192;
+    const WIN_WHITE: u8 = 255;
+    const WIN_BLACK: u8 = 0;
+
+    /// A grey background under a white window whose leftmost tile column is black, so
+    /// the picture shows both where the window starts and how far it is cut off.
+    /// Returns at the start of the first line of the first visible frame.
+    fn gpu_with_window(wx: u8) -> GPU {
+        let mut gpu = GPU::new();
+        gpu.wb(0xFF47, 0b11_10_01_00);
+        for i in 0..8 {
+            // Tile 1 has color 1 everywhere, tile 2 has color 3. Tile 0 stays color 0.
+            gpu.wb(0x8010 + i * 2, 0xFF);
+            gpu.wb(0x8020 + i * 2, 0xFF);
+            gpu.wb(0x8021 + i * 2, 0xFF);
+        }
+        for i in 0..0x400 {
+            gpu.wb(0x9800 + i, 1);
+        }
+        for row in 0..32 {
+            gpu.wb(0x9C00 + row * 32, 2);
+        }
+        gpu.wb(0xFF4A, 0);
+        gpu.wb(0xFF4B, wx);
+        // Turning the LCD off first makes the GPU skip a frame, as it does for games.
+        gpu.wb(0xFF40, 0x80);
+        gpu.wb(0xFF40, 0x00);
+        gpu.wb(0xFF40, 0b1111_0001);
+        while gpu.first_frame || gpu.line != 0 {
+            gpu.do_cycle(4);
+        }
+        gpu
+    }
+
+    fn finish_frame(gpu: &mut GPU) {
+        while gpu.line < SCREEN_H as u8 {
+            gpu.do_cycle(4);
+        }
+    }
+
+    fn pixel(gpu: &GPU, x: usize, y: usize) -> u8 {
+        gpu.data[(y * SCREEN_W + x) * 3]
+    }
+
+    #[test]
+    fn window_is_cut_off_at_the_left_edge_when_wx_is_below_7() {
+        for wx in 0..=20 {
+            let mut gpu = gpu_with_window(wx);
+            finish_frame(&mut gpu);
+            for y in 0..SCREEN_H {
+                for x in 0..SCREEN_W {
+                    // The window's own column that WX places at this screen column.
+                    let expected = match x as i32 + 7 - wx as i32 {
+                        i32::MIN..=-1 => BG_GREY,
+                        0..=7 => WIN_BLACK,
+                        _ => WIN_WHITE,
+                    };
+                    assert_eq!(pixel(&gpu, x, y), expected, "WX={} x={} y={}", wx, x, y);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn window_does_not_start_before_drawing_does() {
+        // The window is moved away during mode 2, before the line's first pixel.
+        for wx in 0..=7 {
+            let mut gpu = gpu_with_window(wx);
+            gpu.do_cycle(40);
+            assert_eq!(gpu.mode, 2);
+            gpu.wb(0xFF4B, 200);
+            finish_frame(&mut gpu);
+            assert_eq!(pixel(&gpu, 0, 0), BG_GREY, "WX={}", wx);
+        }
+    }
+
+    #[test]
+    fn window_that_has_started_finishes_its_line() {
+        for wx in 0..=7 {
+            let mut gpu = gpu_with_window(wx);
+            while gpu.mode != 3 {
+                gpu.do_cycle(4);
+            }
+            gpu.wb(0xFF4B, 200);
+            finish_frame(&mut gpu);
+            assert_eq!(pixel(&gpu, 159, 0), WIN_WHITE, "WX={}", wx);
+            assert_eq!(pixel(&gpu, 159, 1), BG_GREY, "WX={}", wx);
+        }
+    }
 }

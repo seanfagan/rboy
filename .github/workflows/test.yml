@@ -1,0 +1,40 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Read the pinned Shootout commit
+        id: shootout
+        run: echo "rev=$(cat accuracy/SHOOTOUT_REV)" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        with:
+          repository: seanfagan/GBEmulatorShootout
+          ref: ${{ steps.shootout.outputs.rev }}
+          path: shootout
+      - name: Install the ALSA headers for the windowed build
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+      - name: Unit tests
+        run: make test
+      - name: Accuracy tests
+        run: cargo run --release --example accuracy -- --shootout shootout --frames frames
+      - name: Build the windowed version
+        if: ${{ !cancelled() }}
+        run: cargo build --release --features gui
+      - uses: actions/upload-artifact@v4
+        if: ${{ failure() }}
+        with:
+          name: frames
+          path: frames
+          if-no-files-found: ignore

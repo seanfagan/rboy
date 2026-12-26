@@ -81,6 +81,10 @@ Now you can look below for the Keybindings section below.
 The test mode, activated with the `--test-mode` flag, provides some functionality for running
 [GBEmulatorShootout](https://github.com/daid/GBEmulatorShootout). This is still under development.
 
+## Accuracy tests
+`cargo run --release --example accuracy` runs the GBEmulatorShootout test ROMs without a window and
+compares the results with a saved baseline. See [accuracy/README.md](accuracy/README.md).
+
 ## Special thanks to
 
 * http://imrannazar.com/GameBoy-Emulation-in-JavaScript:-The-CPU
